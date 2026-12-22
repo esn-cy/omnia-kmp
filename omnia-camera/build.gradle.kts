@@ -39,7 +39,7 @@ kotlin {
     swiftPMDependencies {
         iosMinimumDeploymentTarget.set(libs.versions.minIOS.get())
         swiftPackage(
-            url = "https://github.com/d-date/google-mlkit-swiftpm",
+            url = "https://github.com/esn-cy/mlkit-barcode-swiftpm",
             version = libs.versions.ios.mlkit.get(),
             products = listOf("MLKitBarcodeScanning"),
         )
