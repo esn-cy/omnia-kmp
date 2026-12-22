@@ -1,0 +1,10 @@
+[project]
+site_url = "https://docs.esncy.org/omnia-kmp/"
+site_name = "Omnia KMP Library Documentation"
+site_description = "Documentation and API reference for Omnia KMP Library."
+site_author = "ESN Cyprus"
+
+copyright = "Copyright &copy; 2026 ESN Cyprus"
+
+repo_url = "https://github.com/esn-cy/omnia-kmp"
+repo_name = "esn-cy/omnia-kmp"

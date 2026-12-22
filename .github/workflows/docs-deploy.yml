@@ -1,0 +1,20 @@
+name: Deploy Documentation
+
+on:
+  push:
+    branches:
+      - master
+  gollum:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    uses: esn-cy/omnia-docs/.github/workflows/docs-deploy.yml@master
+    with:
+      api_engine: dokka
+      runner: macos-latest

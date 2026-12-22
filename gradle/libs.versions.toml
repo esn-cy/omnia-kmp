@@ -1,0 +1,88 @@
+[versions]
+packageName = "org.esncy.omnia.library"
+
+java = "11"
+minAndroid = "26"
+minIOS = "15.5"
+targetAndroid = "37"
+targetAndroidMinor = "2"
+
+versionName = "0.1.0"
+
+# Common
+agp = "9.5.3"
+dokka = "2.3.1"
+kotlin = "2.5.0"
+ktor = "3.6.3"
+
+# :omnia-core
+appUpdate = "2.1.0"
+datastore = "1.3.0"
+playServicesCoroutines = "1.11.0"
+lifecycle = "2.11.0"
+
+# :omnia-auth
+browser = "1.10.0"
+
+# :omnia-camera
+activityCompose = "1.13.1"
+mlkitBarcode = "17.3.0"
+camera = "1.7.0"
+ios-mlkit = "9.0.4"
+
+# :omnia-ui
+compose = "1.13.0"
+coil = "3.7.0"
+qrcodeGen = "4.5.0"
+
+[libraries]
+
+# Common
+ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
+ktor-client-content-negotiation = { module = "io.ktor:ktor-client-content-negotiation", version.ref = "ktor" }
+ktor-serialization-kotlinx-json = { module = "io.ktor:ktor-serialization-kotlinx-json", version.ref = "ktor" }
+ktor-client-android = { module = "io.ktor:ktor-client-android", version.ref = "ktor" }
+ktor-client-darwin = { module = "io.ktor:ktor-client-darwin", version.ref = "ktor" }
+
+# :omnia-core
+app-update = { module = "com.google.android.play:app-update", version.ref = "appUpdate" }
+play-services-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-play-services", version.ref = "playServicesCoroutines" }
+datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
+lifecycle-viewmodel = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel", version.ref = "lifecycle" }
+lifecycle-runtime-compose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
+
+# :omnia-auth
+androidx-browser = { module = "androidx.browser:browser", version.ref = "browser" }
+ktor-client-auth = { module = "io.ktor:ktor-client-auth", version.ref = "ktor" }
+
+# :omnia-camera
+activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
+barcode-scanning = { module = "com.google.mlkit:barcode-scanning", version.ref = "mlkitBarcode" }
+camera-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "camera" }
+camera-core = { module = "androidx.camera:camera-core", version.ref = "camera" }
+camera-lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref = "camera" }
+camera-view = { module = "androidx.camera:camera-view", version.ref = "camera" }
+
+# :omnia-ui
+compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose" }
+compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose" }
+compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose" }
+compose-ui-tooling = { module = "org.jetbrains.compose.ui:ui-tooling", version.ref = "compose" }
+compose-ui-tooling-preview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "compose" }
+compose-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose" }
+compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "compose" }
+coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
+coil-network-ktor = { module = "io.coil-kt.coil3:coil-network-ktor3", version.ref = "coil" }
+qrcode-generator = { module = "io.github.g0dkar:qrcode-kotlin", version.ref = "qrcodeGen" }
+
+[plugins]
+
+# Common
+android-multiplatform = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
+dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+
+# :omnia-ui
+compose-kotlin = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "compose" }
