@@ -7,7 +7,7 @@ minIOS = "15.5"
 targetAndroid = "37"
 targetAndroidMinor = "2"
 
-versionName = "0.1.0"
+versionName = "0.1.1"
 
 # Common
 agp = "9.5.3"
