@@ -81,8 +81,10 @@ subprojects {
                 displayName.set(
                     when (name) {
                         "commonMain" -> "Common"
+                        "mobileMain" -> "Mobile"
                         "androidMain" -> "Android"
                         "iosMain", "iosArm64Main" -> "iOS"
+                        "wasmJsMain" -> "WASM"
                         else -> name
                     }
                 )
