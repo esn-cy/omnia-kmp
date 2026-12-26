@@ -395,11 +395,11 @@ fun <T : Status> StatusIcons(
 }
 
 /**
- * Renders an individual [Status] badge with full-opacity themed colors, synchronized icon pulsing,
+ * Renders an individual [Status] badge with full-opacity themed colours, synchronised icon pulsing,
  * and optional interactive styling (elevation, border, and touch-indicator frame) when
  * [Status.isClickable] is `true` and [onClick] is provided.
  *
- * @param status The status specification describing icon, colors, span, and clickability.
+ * @param status The status specification describing icon, colours, span, and clickability.
  * @param flashPulse Synchronized half-beat counter (`750ms` per beat) driving icon crossfades.
  * @param modifier Modifier applied to the badge [Surface].
  * @param shape Clip and border shape for the badge. Defaults to a stadium/circle shape.

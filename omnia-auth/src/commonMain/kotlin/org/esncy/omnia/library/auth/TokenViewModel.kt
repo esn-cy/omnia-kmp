@@ -45,10 +45,10 @@ sealed interface AuthUIState {
     /** No login flow is currently active. */
     data object Idle : AuthUIState
 
-    /** Browser authorization has been launched with a generated PKCE [verifier]. */
+    /** Browser authorisation has been launched with a generated PKCE [verifier]. */
     data class InProgress(val verifier: String) : AuthUIState
 
-    /** Exchanging the authorization code for tokens. */
+    /** Exchanging the authorisation code for tokens. */
     data object Authenticating : AuthUIState
 
     /** The login flow failed with [error]. */
@@ -137,7 +137,7 @@ class TokenViewModel(
 
     /**
      * Generates a fresh PKCE `S256` verifier/challenge pair, moves [authState] to
-     * [AuthUIState.InProgress], and returns the authorization URL to launch in [AuthLauncher].
+     * [AuthUIState.InProgress], and returns the authorisation URL to launch in [AuthLauncher].
      */
     fun startLogin(): String {
         val verifier = Base64.UrlSafe

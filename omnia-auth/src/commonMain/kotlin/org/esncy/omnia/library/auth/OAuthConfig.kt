@@ -5,8 +5,8 @@ package org.esncy.omnia.library.auth
  *
  * @param clientId OAuth client identifier registered on the backend.
  * @param redirectUri Custom URI scheme callback registered for the app (e.g. `"org.example.app://auth/callback"`).
- * @param scopes OAuth scopes requested during authorization.
- * @param authorizePath Relative authorization endpoint path on the active host. Defaults to `"/oauth/authorize"`.
+ * @param scopes OAuth scopes requested during authorisation.
+ * @param authorizePath Relative authorisation endpoint path on the active host. Defaults to `"/oauth/authorize"`.
  * @param tokenPath Relative token exchange/refresh endpoint path on the active host. Defaults to `"/oauth/token"`.
  */
 data class OAuthConfig(

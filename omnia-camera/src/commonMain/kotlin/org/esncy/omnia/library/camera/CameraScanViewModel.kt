@@ -7,9 +7,9 @@ import kotlinx.coroutines.flow.StateFlow
 
 /**
  * Requests camera permission if needed and renders either [onPermissionGranted] or
- * [onPermissionDenied] depending on the current authorization state.
+ * [onPermissionDenied] depending on the current authorisation state.
  *
- * @param onPermissionGranted Content displayed when camera access is authorized.
+ * @param onPermissionGranted Content displayed when camera access is authorised.
  * @param onPermissionDenied Content displayed while permission is pending or denied.
  */
 @Composable

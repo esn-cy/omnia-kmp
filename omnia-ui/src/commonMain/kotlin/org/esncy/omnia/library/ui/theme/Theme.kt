@@ -236,7 +236,7 @@ private val highContrastDarkColorScheme = darkColorScheme(
 )
 
 /**
- * Material 3 color contrast level supported by [OmniaAppTheme].
+ * Material 3 colour contrast level supported by [OmniaAppTheme].
  */
 enum class ContrastLevel {
     /** Standard Material 3 contrast. */
@@ -250,10 +250,10 @@ enum class ContrastLevel {
 }
 
 /**
- * Root Material 3 theme for Omnia apps, providing the Omnia color schemes, [ContrastLevel]
+ * Root Material 3 theme for Omnia apps, providing the Omnia colour schemes, [ContrastLevel]
  * variants, custom typography ([type]), and [LocalStatusColorScheme].
  *
- * @param darkTheme Whether to use dark color schemes. Defaults to the system setting.
+ * @param darkTheme Whether to use dark colour schemes. Defaults to the system setting.
  * @param contrastLevel Desired contrast tier. Defaults to [ContrastLevel.Normal].
  * @param content Composable hierarchy to theme.
  */

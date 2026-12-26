@@ -54,7 +54,7 @@ private enum class SegmentPosition {
  *
  * @param value Underlying typed value emitted when this option is selected.
  * @param label Display text rendered inside the segment.
- * @param labelColor Optional text color override; defaults to [MaterialTheme.colorScheme]'s `onSurface`.
+ * @param labelColor Optional text colour override; defaults to [MaterialTheme.colorScheme]'s `onSurface`.
  */
 data class TextToggleOption<T>(
     val value: T,
@@ -69,9 +69,9 @@ data class TextToggleOption<T>(
  * @param onValueChange Invoked when the user selects either segment.
  * @param modifier Modifier applied to the outer toggle container.
  * @param labels Pair of `(trueLabel, falseLabel)` strings. Defaults to `"Yes"` to `"No"`.
- * @param labelColors Pair of `(trueColor, falseColor)` text colors. Defaults to success and error colors.
- * @param containerColor Base surface color of unselected segments.
- * @param borderColor Stroke color for the outer border and internal divider.
+ * @param labelColors Pair of `(trueColor, falseColor)` text colours. Defaults to success and error colours.
+ * @param containerColor Base surface colour of unselected segments.
+ * @param borderColor Stroke colour for the outer border and internal divider.
  * @param shape Outer corner shape of the segmented control.
  */
 @Composable
@@ -109,8 +109,8 @@ fun BooleanTextToggle(
  * @param selectedOption Currently selected option value, or `null` if none is selected.
  * @param onOptionSelected Invoked with the selected option's [TextToggleOption.value] when tapped.
  * @param modifier Modifier applied to the outer toggle container.
- * @param containerColor Base surface color of unselected segments.
- * @param borderColor Stroke color for the outer border and segment dividers.
+ * @param containerColor Base surface colour of unselected segments.
+ * @param borderColor Stroke colour for the outer border and segment dividers.
  * @param shape Outer corner shape of the segmented control.
  */
 @Composable

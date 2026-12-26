@@ -61,7 +61,7 @@ interface Status {
         get() = width * height
 
     /**
-     * Background color of the badge container. Defaults to [MaterialTheme.colorScheme]'s
+     * Background colour of the badge container. Defaults to [MaterialTheme.colorScheme]'s
      * `secondaryContainer`.
      */
     @get:Composable

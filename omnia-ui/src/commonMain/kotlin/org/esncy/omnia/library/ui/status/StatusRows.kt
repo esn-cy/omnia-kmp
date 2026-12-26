@@ -44,7 +44,7 @@ import org.jetbrains.compose.resources.vectorResource
 /**
  * Vertical stack of [StatusRow] cards ordered by [Status.priority] descending.
  *
- * Coordinates a single synchronized flash pulse across all rows (unless [disableFlashing] is
+ * Coordinates a single synchronised flash pulse across all rows (unless [disableFlashing] is
  * `true`) and reserves trailing chevron alignment space across non-clickable rows whenever at least
  * one row is clickable.
  *
@@ -56,7 +56,7 @@ import org.jetbrains.compose.resources.vectorResource
  * @param spacing Vertical gap between rows.
  * @param rowShape Corner shape applied to each [StatusRow].
  * @param backgroundColor Optional card background override for all rows. When provided, each row
- *   uses [backgroundColor] as its surface color and uses [Status.containerColor] for the trailing
+ *   uses [backgroundColor] as its surface colour and uses [Status.containerColor] for the trailing
  *   [Status.value] text instead. When `null`, each row uses [Status.containerColor] as its surface.
  * @param onStatusClick Optional click handler invoked when a row with [Status.isClickable] set to
  *   `true` is tapped.
@@ -121,14 +121,14 @@ fun <T : Status> StatusRows(
  * **Recommendation:** Statuses displayed in [StatusRow] should provide a non-null [Status.value]
  * so the row communicates a clear state alongside its [Status.label].
  *
- * @param status The status specification describing label, value, icon, colors, and clickability.
+ * @param status The status specification describing label, value, icon, colours, and clickability.
  * @param modifier Modifier applied to the card [Surface].
- * @param flashPulse Optional synchronized half-beat counter from [rememberStatusFlashPulse]. When
+ * @param flashPulse Optional synchronised half-beat counter from [rememberStatusFlashPulse]. When
  *   `null`, the leading icon remains static.
  * @param shape Clip, border, and elevation shape for the card.
  * @param backgroundColor Optional card background override. When non-null, the surface uses
- *   [backgroundColor], the label/icons use a contrasting surface content color, and the trailing
- *   [Status.value] text is colored with [Status.containerColor]. When `null`, the surface uses
+ *   [backgroundColor], the label/icons use a contrasting surface content colour, and the trailing
+ *   [Status.value] text is coloured with [Status.containerColor]. When `null`, the surface uses
  *   [Status.containerColor] and all foreground elements use [Status.iconColor].
  * @param showIcon Whether to show the leading status icon.
  * @param onClick Click callback, only wired when [Status.isClickable] is `true`.

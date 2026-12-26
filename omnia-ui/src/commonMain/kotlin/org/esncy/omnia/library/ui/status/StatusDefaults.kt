@@ -15,7 +15,7 @@ object StatusDefaults {
     val ClickableShadowElevation
         get() = 3.dp
 
-    /** Duration of a single half-beat (`4` beats = `3.0s` full cycle) for synchronized icon pulsing. */
+    /** Duration of a single half-beat (`4` beats = `3.0s` full cycle) for synchronised icon pulsing. */
     val FlashHalfBeat
         get() = 750.milliseconds
 

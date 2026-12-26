@@ -34,7 +34,7 @@ import org.jetbrains.compose.resources.vectorResource
  * @param selectedDestination The currently active destination.
  * @param onDestinationSelected Invoked when an enabled destination is tapped.
  * @param modifier Modifier applied to the rail container.
- * @param containerColor Container background color for the rail.
+ * @param containerColor Container background colour for the rail.
  * @param isVisible Predicate controlling whether a destination is included in the rail
  *   (e.g. for permission-gated routes).
  * @param isEnabled Predicate controlling whether a visible destination is interactive.

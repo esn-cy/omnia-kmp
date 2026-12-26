@@ -18,7 +18,7 @@ object ContextProvider {
     }
 
     /**
-     * Returns the initialized application [Context].
+     * Returns the initialised application [Context].
      *
      * @throws IllegalStateException if [init] has not been called yet.
      */

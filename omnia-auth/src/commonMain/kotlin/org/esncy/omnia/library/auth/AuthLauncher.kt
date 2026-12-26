@@ -1,7 +1,7 @@
 package org.esncy.omnia.library.auth
 
 /**
- * Contract for launching an OAuth authorization URL in a platform-native web authentication flow.
+ * Contract for launching an OAuth authorisation URL in a platform-native web authentication flow.
  */
 interface AuthLauncherInterface {
     /** Opens [url] in Chrome Custom Tabs (Android) or `ASWebAuthenticationSession` (iOS). */

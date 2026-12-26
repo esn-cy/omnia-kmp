@@ -15,7 +15,7 @@ import qrcode.QRCode
  *
  * @param content Payload string encoded into the QR code.
  * @param modifier Modifier applied to the rendered image.
- * @param color Foreground color of the QR code modules. Defaults to [MaterialTheme.colorScheme]'s `onSurface`.
+ * @param color Foreground colour of the QR code modules. Defaults to [MaterialTheme.colorScheme]'s `onSurface`.
  * @param contentDescription Accessibility description for the QR code image.
  */
 @Composable

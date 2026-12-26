@@ -32,7 +32,7 @@ data class JwtTokenPayload(
 )
 
 /**
- * Combined result of exchanging an OAuth authorization code for tokens.
+ * Combined result of exchanging an OAuth authorisation code for tokens.
  */
 data class AuthLoginResult(
     val tokens: TokenResponse,

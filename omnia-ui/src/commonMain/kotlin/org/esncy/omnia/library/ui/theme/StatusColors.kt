@@ -7,7 +7,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
 /**
- * Extended semantic color roles for success and warning states, exposed via
+ * Extended semantic colour roles for success and warning states, exposed via
  * [MaterialTheme.statusColorScheme].
  */
 @Immutable

@@ -23,7 +23,7 @@ class OAuthClient(
             ?: throw ConfigurationException(listOf("Server Domain"))
 
     /**
-     * Builds the browser authorization URL with PKCE `S256` challenge parameters.
+     * Builds the browser authorisation URL with PKCE `S256` challenge parameters.
      */
     fun buildAuthorizeUrl(codeChallenge: String): String {
         val domain = requireDomain()
