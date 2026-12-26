@@ -27,10 +27,18 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "11"
+          java-version: "21"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+
+      - name: Cache SwiftPM downloads
+        uses: actions/cache@v4
+        with:
+          path: ~/Library/Caches/org.swift.swiftpm
+          key: swiftpm-${{ runner.os }}-${{ hashFiles('**/libs.versions.toml', '**/build.gradle.kts') }}
+          restore-keys: |
+            swiftpm-${{ runner.os }}-
 
       - name: Resolve release version
         id: version

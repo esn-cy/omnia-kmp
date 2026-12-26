@@ -1,5 +1,3 @@
-@file:Suppress("UnstableApiUsage")
-
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -33,21 +31,43 @@ kotlin {
 
     iosArm64()
 
+    wasmJs {
+        browser()
+    }
+
+    applyDefaultHierarchyTemplate()
+
     sourceSets {
+        val mobileMain = create("mobileMain") {
+            dependsOn(commonMain.get())
+        }
+
         commonMain.dependencies {
             api(libs.ktor.client.core)
             implementation(libs.ktor.client.content.negotiation)
             implementation(libs.ktor.serialization.kotlinx.json)
-            api(libs.datastore.preferences)
             api(libs.lifecycle.viewmodel)
         }
-        androidMain.dependencies {
-            implementation(libs.ktor.client.android)
-            implementation(libs.app.update)
-            implementation(libs.play.services.coroutines)
+        mobileMain.dependencies {
+            implementation(libs.datastore.preferences)
         }
-        iosMain.dependencies {
-            implementation(libs.ktor.client.darwin)
+        androidMain {
+            dependsOn(mobileMain)
+            dependencies {
+                implementation(libs.ktor.client.android)
+                implementation(libs.app.update)
+                implementation(libs.play.services.coroutines)
+            }
+        }
+        iosMain {
+            dependsOn(mobileMain)
+            dependencies {
+                implementation(libs.ktor.client.darwin)
+            }
+        }
+        wasmJsMain.dependencies {
+            implementation(libs.ktor.client.js)
+            implementation(libs.js.browser)
         }
     }
 

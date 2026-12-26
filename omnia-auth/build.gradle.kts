@@ -1,5 +1,3 @@
-@file:Suppress("UnstableApiUsage")
-
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -33,6 +31,10 @@ kotlin {
 
     iosArm64()
 
+    wasmJs {
+        browser()
+    }
+
     sourceSets {
         commonMain.dependencies {
             api(project(":omnia-core"))
@@ -44,6 +46,9 @@ kotlin {
             implementation(libs.androidx.browser)
         }
         iosMain.dependencies {
+        }
+        wasmJsMain.dependencies {
+            implementation(libs.js.browser)
         }
     }
 

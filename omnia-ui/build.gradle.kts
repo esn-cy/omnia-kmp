@@ -38,6 +38,10 @@ kotlin {
 
     iosArm64()
 
+    wasmJs {
+        browser()
+    }
+
     sourceSets {
         commonMain.dependencies {
             implementation(libs.compose.foundation)
@@ -55,6 +59,9 @@ kotlin {
         }
         iosArm64Main.dependencies {
             implementation(libs.ktor.client.darwin)
+        }
+        wasmJsMain.dependencies {
+            implementation(libs.ktor.client.js)
         }
         getByName("androidDeviceTest") {
             dependencies {

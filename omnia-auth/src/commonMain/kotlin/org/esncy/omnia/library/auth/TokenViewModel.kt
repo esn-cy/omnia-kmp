@@ -1,10 +1,5 @@
 package org.esncy.omnia.library.auth
 
-import androidx.datastore.core.DataStore
-import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.CancellationException
@@ -19,13 +14,16 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.esncy.omnia.library.core.network.PublicHttpClient
 import org.esncy.omnia.library.core.network.createPublicHttpClient
+import org.esncy.omnia.library.core.platform.PreferencesStore
+import org.esncy.omnia.library.core.platform.stringPreferenceKey
+import org.esncy.omnia.library.core.platform.stringSetPreferenceKey
 import kotlin.io.encoding.Base64
 
 /**
  * Persisted authentication session state exposed by [TokenViewModel].
  */
 sealed interface TokenUIState {
-    /** Tokens are being loaded from [DataStore]. */
+    /** Tokens are being loaded from [PreferencesStore]. */
     data object Loading : TokenUIState
 
     /** No valid tokens are stored. */
@@ -56,18 +54,18 @@ sealed interface AuthUIState {
 }
 
 /**
- * Shared [ViewModel] managing OAuth 2.0 + PKCE login, token persistence in [DataStore], and
+ * Shared [ViewModel] managing OAuth 2.0 + PKCE login, token persistence in [PreferencesStore], and
  * automatic logout when the configured server domain changes or is cleared.
  *
  * @param config OAuth client configuration for the host app.
  * @param domainFlow Reactive stream of the currently configured server domain (without scheme).
- * @param dataStore Preferences [DataStore] used to persist tokens and user metadata.
+ * @param preferencesStore [PreferencesStore] used to persist tokens and user metadata.
  * @param publicClient Unauthenticated HTTP client used for token exchange.
  */
 class TokenViewModel(
     val config: OAuthConfig,
     val domainFlow: StateFlow<String?>,
-    private val dataStore: DataStore<Preferences>,
+    private val preferencesStore: PreferencesStore,
     publicClient: PublicHttpClient = createPublicHttpClient(),
 ) : ViewModel() {
     private val oAuthClient = OAuthClient(
@@ -76,13 +74,13 @@ class TokenViewModel(
         publicClient = publicClient,
     )
 
-    private val keyAccessToken = stringPreferencesKey("accessToken")
-    private val keyRefreshToken = stringPreferencesKey("refreshToken")
-    private val keyPermissions = stringSetPreferencesKey("permissions")
-    private val keyNameOfUser = stringPreferencesKey("nameOfUser")
+    private val keyAccessToken = stringPreferenceKey("accessToken")
+    private val keyRefreshToken = stringPreferenceKey("refreshToken")
+    private val keyPermissions = stringSetPreferenceKey("permissions")
+    private val keyNameOfUser = stringPreferenceKey("nameOfUser")
 
-    /** Observable authentication session state backed by [dataStore]. */
-    val state: StateFlow<TokenUIState> = dataStore.data
+    /** Observable authentication session state backed by [preferencesStore]. */
+    val state: StateFlow<TokenUIState> = preferencesStore.data
         .map { prefs ->
             val accessToken = prefs[keyAccessToken]
             val refreshToken = prefs[keyRefreshToken]
@@ -191,14 +189,14 @@ class TokenViewModel(
         updateTokens()
     }
 
-    /** Persists updated tokens and decoded user metadata to [dataStore]. */
+    /** Persists updated tokens and decoded user metadata to [preferencesStore]. */
     suspend fun saveTokens(
         accessToken: String = "",
         refreshToken: String = "",
         permissions: Set<String> = emptySet(),
         name: String = "",
     ) {
-        dataStore.edit { preferences ->
+        preferencesStore.edit { preferences ->
             preferences[keyAccessToken] = accessToken
             preferences[keyRefreshToken] = refreshToken
             preferences[keyPermissions] = permissions
@@ -206,7 +204,7 @@ class TokenViewModel(
         }
     }
 
-    /** Asynchronously persists updated tokens and decoded user metadata to [dataStore]. */
+    /** Asynchronously persists updated tokens and decoded user metadata to [preferencesStore]. */
     fun updateTokens(
         accessToken: String = "",
         refreshToken: String = "",

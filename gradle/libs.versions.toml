@@ -13,6 +13,7 @@ versionName = "0.1.1"
 agp = "9.5.3"
 dokka = "2.3.1"
 kotlin = "2.5.0"
+jsBrowser = "0.6.1"
 ktor = "3.6.3"
 
 # :omnia-core
@@ -43,6 +44,8 @@ ktor-client-content-negotiation = { module = "io.ktor:ktor-client-content-negoti
 ktor-serialization-kotlinx-json = { module = "io.ktor:ktor-serialization-kotlinx-json", version.ref = "ktor" }
 ktor-client-android = { module = "io.ktor:ktor-client-android", version.ref = "ktor" }
 ktor-client-darwin = { module = "io.ktor:ktor-client-darwin", version.ref = "ktor" }
+ktor-client-js = { module = "io.ktor:ktor-client-js", version.ref = "ktor" }
+js-browser = { module = "org.jetbrains.kotlinx:kotlinx-browser", version.ref = "jsBrowser" }
 
 # :omnia-core
 app-update = { module = "com.google.android.play:app-update", version.ref = "appUpdate" }

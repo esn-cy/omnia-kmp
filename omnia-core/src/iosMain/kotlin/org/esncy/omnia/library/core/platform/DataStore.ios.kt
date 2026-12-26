@@ -9,7 +9,7 @@ import platform.Foundation.NSURL
 import platform.Foundation.NSUserDomainMask
 
 @OptIn(ExperimentalForeignApi::class)
-actual fun createPreferencesDataStore(fileName: String): DataStore<Preferences> =
+internal actual fun createPreferencesDataStore(fileName: String): DataStore<Preferences> =
     createPreferencesDataStore(
         producePath = {
             val documentDirectory: NSURL? = NSFileManager.defaultManager.URLForDirectory(

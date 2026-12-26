@@ -14,13 +14,14 @@ data class UpdateResult(
 /**
  * Platform-specific app update checker and installer flow launcher.
  *
- * Uses Google Play In-App Updates on Android and iTunes App Store lookup on iOS.
+ * Uses Google Play In-App Updates on Android, iTunes App Store lookup on iOS,
+ * and a no-op implementation on `wasmJs` (always reporting `isUpdateAvailable = false`).
  */
 expect class UpdateChecker() {
     /**
      * Queries the platform store to check whether an app update is available.
      *
-     * @param context Android `Context` (unused on iOS).
+     * @param context Android `Context` (unused on iOS and `wasmJs`).
      */
     suspend fun checkForUpdate(context: Any?): UpdateResult
 
@@ -28,7 +29,7 @@ expect class UpdateChecker() {
      * Launches the platform update flow for a previously retrieved [UpdateResult].
      *
      * @param updateResult Result returned by [checkForUpdate].
-     * @param context Android `Activity` (unused on iOS).
+     * @param context Android `Activity` (unused on iOS and `wasmJs`).
      */
     fun startUpdateFlow(updateResult: UpdateResult, context: Any?)
 }

@@ -40,7 +40,7 @@ class UpdateViewModel(
     /**
      * Checks whether a newer app version is available on the platform store.
      *
-     * @param context Android `Context` (unused on iOS).
+     * @param context Android `Context` (unused on iOS and `wasmJs`).
      */
     fun checkForUpdate(context: Any? = null) {
         if (_state.value is UpdateUIState.Loading) return
@@ -63,7 +63,7 @@ class UpdateViewModel(
     /**
      * Starts the platform update flow if [state] is [UpdateUIState.Success] with an available update.
      *
-     * @param context Android `Activity` (unused on iOS).
+     * @param context Android `Activity` (unused on iOS and `wasmJs`).
      */
     fun startUpdateFlow(context: Any? = null) {
         val result = (_state.value as? UpdateUIState.Success)?.result ?: return
