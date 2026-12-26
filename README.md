@@ -64,10 +64,10 @@ Artifacts are published to **GitHub Packages** (`esn-cy/omnia-kmp`).
 2. Add the modules you need to your `commonMain` dependencies:
    ```kotlin
    commonMain.dependencies {
-       implementation("org.esncy.omnia.library:omnia-core:0.1.1")
-       implementation("org.esncy.omnia.library:omnia-auth:0.1.1")
-       implementation("org.esncy.omnia.library:omnia-ui:0.1.1")
-       implementation("org.esncy.omnia.library:omnia-camera:0.1.1")
+       implementation("org.esncy.omnia.library:omnia-core:0.2.0")
+       implementation("org.esncy.omnia.library:omnia-auth:0.2.0")
+       implementation("org.esncy.omnia.library:omnia-ui:0.2.0")
+       implementation("org.esncy.omnia.library:omnia-camera:0.2.0")
    }
    ```
 
