@@ -54,6 +54,7 @@ private external interface JsPerformanceTrace : JsAny {
     fun removeAttribute(attr: String)
 }
 
+@JsName("console")
 private external object Console : JsAny {
     fun error(message: String)
 }
