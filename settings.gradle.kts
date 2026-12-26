@@ -31,5 +31,6 @@ include(
     ":omnia-core",
     ":omnia-auth",
     ":omnia-ui",
-    ":omnia-camera"
+    ":omnia-camera",
+    ":omnia-firebase"
 )

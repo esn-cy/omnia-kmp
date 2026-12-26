@@ -36,6 +36,11 @@ compose = "1.13.0"
 coil = "3.7.0"
 qrcodeGen = "4.5.0"
 
+# :omnia-firebase
+firebaseBom = "35.3.0"
+ios-firebase = "13.3.0"
+wasm-firebase = "13.5.1"
+
 [libraries]
 
 # Common
@@ -77,6 +82,12 @@ compose-material3 = { module = "org.jetbrains.compose.material3:material3", vers
 coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
 coil-network-ktor = { module = "io.coil-kt.coil3:coil-network-ktor3", version.ref = "coil" }
 qrcode-generator = { module = "io.github.g0dkar:qrcode-kotlin", version.ref = "qrcodeGen" }
+
+# :omnia-firebase
+firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
+firebase-analytics = { module = "com.google.firebase:firebase-analytics" }
+firebase-crashlytics-ndk = { module = "com.google.firebase:firebase-crashlytics-ndk" }
+firebase-perf = { module = "com.google.firebase:firebase-perf" }
 
 [plugins]
 

@@ -21,6 +21,7 @@ dependencies {
     dokka(project(":omnia-auth"))
     dokka(project(":omnia-ui"))
     dokka(project(":omnia-camera"))
+    dokka(project(":omnia-firebase"))
 }
 
 dokka {
