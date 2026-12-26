@@ -39,6 +39,7 @@ kotlin {
     iosArm64()
 
     wasmJs {
+        outputModuleName = "omnia-ui"
         browser()
     }
 

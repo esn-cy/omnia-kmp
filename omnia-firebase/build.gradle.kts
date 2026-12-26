@@ -49,6 +49,7 @@ kotlin {
     }
 
     wasmJs {
+        outputModuleName = "omnia-firebase"
         browser()
     }
 

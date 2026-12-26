@@ -32,6 +32,7 @@ kotlin {
     iosArm64()
 
     wasmJs {
+        outputModuleName = "omnia-auth"
         browser()
     }
 
