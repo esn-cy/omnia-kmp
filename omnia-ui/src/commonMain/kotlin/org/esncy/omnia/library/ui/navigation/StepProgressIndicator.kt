@@ -33,6 +33,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import org.esncy.omnia.library.ui.testing.OmniaPreview
 import org.esncy.omnia.library.ui.testing.PreviewContainer
@@ -182,15 +184,23 @@ private fun StepIcon(
     )
 
     Box(
-        modifier = modifier.graphicsLayer {
-            scaleX = scale
-            scaleY = scale
-        },
+        modifier = modifier
+            .then(
+                if (contentDescription != null) {
+                    Modifier.semantics { this.contentDescription = contentDescription }
+                } else {
+                    Modifier
+                }
+            )
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            },
         contentAlignment = Alignment.Center
     ) {
         Icon(
             imageVector = vectorResource(icons.first),
-            contentDescription = contentDescription,
+            contentDescription = null,
             tint = tint,
             modifier = Modifier
                 .fillMaxSize()
@@ -211,7 +221,7 @@ private fun StepIcon(
 
 @OmniaPreview
 @Composable
-private fun StepProgressIndicatorPreview() {
+internal fun StepProgressIndicatorPreview() {
     var currentDestination by remember { mutableStateOf(PreviewDestinations.Home) }
 
     PreviewContainer {

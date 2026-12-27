@@ -138,7 +138,7 @@ private fun <T : Destination> RailItem(
 
 @OmniaPreview
 @Composable
-private fun OmniaNavigationRailPreview() {
+internal fun OmniaNavigationRailPreview() {
     var selectedDestination by remember { mutableStateOf(PreviewDestinations.Home) }
 
     PreviewContainer {

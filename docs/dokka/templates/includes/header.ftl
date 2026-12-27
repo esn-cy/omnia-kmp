@@ -23,6 +23,10 @@
                     <span class="material-symbols-outlined omnia-topnav__icon" aria-hidden="true">menu_book</span>
                     <span>Docs</span>
                 </a>
+                <a class="omnia-topnav__link" href="${homepageLink}coverage/">
+                    <span class="material-symbols-outlined omnia-topnav__icon" aria-hidden="true">fact_check</span>
+                    <span>Coverage</span>
+                </a>
             </#if>
             <a class="omnia-topnav__link" href="https://github.com/esn-cy/omnia-kmp" target="_blank" rel="noopener noreferrer">
                 <span class="material-symbols-outlined omnia-topnav__icon" aria-hidden="true">code</span>

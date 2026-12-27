@@ -54,7 +54,8 @@ actual class CameraScanViewModel actual constructor(
             setBarcodeFormats(resolved.first(), *resolved.drop(1).toIntArray())
         }
         .build()
-    private val barcodeScanner = BarcodeScanning.getClient(barcodeScannerOptions)
+    private val barcodeScannerLazy = lazy { BarcodeScanning.getClient(barcodeScannerOptions) }
+    private val barcodeScanner by barcodeScannerLazy
 
     private val barcodeExecutor = Executors.newSingleThreadExecutor()
 
@@ -146,12 +147,14 @@ actual class CameraScanViewModel actual constructor(
     }
 
     override fun onCleared() {
-        barcodeScanner.close()
+        if (barcodeScannerLazy.isInitialized()) {
+            barcodeScanner.close()
+        }
         barcodeExecutor.shutdown()
     }
 }
 
-private fun BarcodeFormat.toAndroidFormat(): Int = when (this) {
+internal fun BarcodeFormat.toAndroidFormat(): Int = when (this) {
     BarcodeFormat.CODE_128 -> Barcode.FORMAT_CODE_128
     BarcodeFormat.QR_CODE -> Barcode.FORMAT_QR_CODE
     BarcodeFormat.AZTEC -> Barcode.FORMAT_AZTEC

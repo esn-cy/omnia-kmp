@@ -8,10 +8,14 @@
 .externalNativeBuild
 .cxx
 local.properties
+
 .kotlin
 .swiftpm-locks
 KotlinMultiplatformLinkedPackage
 Package.resolved
+
+/kotlin-js-store
+
 docs/.wiki
 docs/.cache
 docs/.zensical.build.toml

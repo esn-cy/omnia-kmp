@@ -3,6 +3,7 @@ package org.esncy.omnia.library.core.updates
 import android.app.Activity
 import android.content.Context
 import com.google.android.play.core.appupdate.AppUpdateInfo
+import com.google.android.play.core.appupdate.AppUpdateManager
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory
 import com.google.android.play.core.appupdate.AppUpdateOptions
 import com.google.android.play.core.install.model.AppUpdateType
@@ -10,10 +11,13 @@ import com.google.android.play.core.install.model.UpdateAvailability
 import kotlinx.coroutines.tasks.await
 import org.esncy.omnia.library.core.platform.ContextProvider
 
+internal var appUpdateManagerFactory: (Context) -> AppUpdateManager =
+    AppUpdateManagerFactory::create
+
 actual class UpdateChecker actual constructor() {
     actual suspend fun checkForUpdate(context: Any?): UpdateResult {
         val androidContext = (context as? Context) ?: ContextProvider.get()
-        val appUpdateManager = AppUpdateManagerFactory.create(androidContext)
+        val appUpdateManager = appUpdateManagerFactory(androidContext)
         val info = appUpdateManager.appUpdateInfo.await()
 
         val isUpdateReady =
@@ -29,7 +33,7 @@ actual class UpdateChecker actual constructor() {
     actual fun startUpdateFlow(updateResult: UpdateResult, context: Any?) {
         val activity = context as? Activity ?: return
         val androidInfo = updateResult.updateInfo as? AppUpdateInfo ?: return
-        val appUpdateManager = AppUpdateManagerFactory.create(activity)
+        val appUpdateManager = appUpdateManagerFactory(activity)
 
         appUpdateManager.startUpdateFlow(
             androidInfo,

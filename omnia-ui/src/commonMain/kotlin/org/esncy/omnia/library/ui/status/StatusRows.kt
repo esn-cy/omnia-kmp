@@ -258,7 +258,7 @@ fun StatusRow(
 
 @OmniaPreview
 @Composable
-private fun StatusRowsPreview() {
+internal fun StatusRowsPreview() {
     var lastClicked by remember { mutableStateOf<String?>(null) }
 
     PreviewContainer {

@@ -349,7 +349,7 @@ fun AccountRailItem(
     }
 }
 
-private fun initialsFromName(name: String): String =
+internal fun initialsFromName(name: String): String =
     name.trim()
         .split(" ")
         .filter { it.isNotBlank() }
@@ -359,7 +359,7 @@ private fun initialsFromName(name: String): String =
 
 @OmniaPreview
 @Composable
-private fun AccountRailItemPreview() {
+internal fun AccountRailItemPreview() {
     var selectedDestination by remember { mutableStateOf(PreviewDestinations.Home) }
     var userName by remember { mutableStateOf<String?>("John Smith") }
 

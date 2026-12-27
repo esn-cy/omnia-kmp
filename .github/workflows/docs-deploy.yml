@@ -21,4 +21,5 @@ jobs:
     uses: esn-cy/omnia-docs/.github/workflows/docs-deploy.yml@master
     with:
       api_engine: dokka
+      coverage_engine: kover
       runner: macos-latest

@@ -27,6 +27,8 @@ kotlin {
         compilerOptions {
             jvmTarget.set(JvmTarget.valueOf("JVM_" + libs.versions.java.get()))
         }
+
+        withHostTest {}
     }
 
     iosArm64()
@@ -50,6 +52,16 @@ kotlin {
         }
         wasmJsMain.dependencies {
             implementation(libs.js.browser)
+        }
+        commonTest.dependencies {
+            implementation(libs.kotlin.test)
+            implementation(libs.kotlinx.coroutines.test)
+            implementation(libs.ktor.client.mock)
+        }
+        getByName("androidHostTest").dependencies {
+            implementation(libs.junit)
+            implementation(libs.robolectric)
+            implementation(libs.androidx.test.core)
         }
     }
 

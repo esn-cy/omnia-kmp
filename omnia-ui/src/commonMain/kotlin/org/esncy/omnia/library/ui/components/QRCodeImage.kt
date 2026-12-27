@@ -40,7 +40,7 @@ fun QRCodeImage(
 
 @OmniaPreview
 @Composable
-private fun QRCodeImagePreview() {
+internal fun QRCodeImagePreview() {
     PreviewContainer {
         QRCodeImage("Preview")
     }

@@ -150,7 +150,7 @@ fun <T> DropdownSelector(
 
 @OmniaPreview
 @Composable
-private fun DropdownSelectorPreview() {
+internal fun DropdownSelectorPreview() {
     var selected by remember { mutableStateOf<String?>(null) }
 
     PreviewContainer {

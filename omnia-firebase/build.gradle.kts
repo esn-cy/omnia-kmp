@@ -30,6 +30,8 @@ kotlin {
         compilerOptions {
             jvmTarget.set(JvmTarget.valueOf("JVM_" + libs.versions.java.get()))
         }
+
+        withHostTest {}
     }
 
     iosArm64()
@@ -66,6 +68,14 @@ kotlin {
         }
         wasmJsMain.dependencies {
             npm("firebase", libs.versions.wasm.firebase.get())
+        }
+        commonTest.dependencies {
+            implementation(libs.kotlin.test)
+        }
+        getByName("androidHostTest").dependencies {
+            implementation(libs.junit)
+            implementation(libs.mockk)
+            implementation(libs.robolectric)
         }
     }
 

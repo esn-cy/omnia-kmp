@@ -32,7 +32,9 @@ kotlin {
             jvmTarget.set(JvmTarget.valueOf("JVM_" + libs.versions.java.get()))
         }
 
-        withHostTestBuilder {}
+        withHostTest {
+            isIncludeAndroidResources = true
+        }
         withDeviceTestBuilder { sourceSetTreeName = "test" }
     }
 
@@ -41,6 +43,7 @@ kotlin {
     wasmJs {
         outputModuleName = "omnia-ui"
         browser()
+        binaries.executable()
     }
 
     sourceSets {
@@ -63,6 +66,15 @@ kotlin {
         }
         wasmJsMain.dependencies {
             implementation(libs.ktor.client.js)
+        }
+        commonTest.dependencies {
+            implementation(libs.kotlin.test)
+            implementation(libs.kotlinx.coroutines.test)
+            implementation(libs.compose.ui.test)
+        }
+        getByName("androidHostTest").dependencies {
+            implementation(libs.junit)
+            implementation(libs.robolectric)
         }
         getByName("androidDeviceTest") {
             dependencies {

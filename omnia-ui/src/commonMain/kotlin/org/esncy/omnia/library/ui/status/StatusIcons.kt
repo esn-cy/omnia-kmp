@@ -71,14 +71,14 @@ private enum class ArrivalStage {
     Dismissing,
 }
 
-private data class GridSlot(
+internal data class GridSlot(
     val column: Int,
     val row: Int,
     val widthSpan: Int,
     val heightSpan: Int,
 )
 
-private fun <T : Status> packGrid(
+internal fun <T : Status> packGrid(
     settled: List<T>,
     arriving: List<T>,
 ): List<Pair<T, GridSlot>> {
@@ -465,7 +465,7 @@ fun StatusIcon(
 
 @OmniaPreview
 @Composable
-private fun StatusIconsPreview() {
+internal fun StatusIconsPreview() {
     PreviewContainer {
         var activeStatuses by remember {
             mutableStateOf(listOf(PreviewStatuses.SmallClickable))

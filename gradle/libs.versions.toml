@@ -13,6 +13,7 @@ versionName = "0.3.2"
 agp = "9.5.3"
 dokka = "2.3.1"
 kotlin = "2.5.0"
+kover = "0.9.11"
 jsBrowser = "0.6.1"
 ktor = "3.6.3"
 
@@ -40,6 +41,13 @@ qrcodeGen = "4.5.0"
 firebaseBom = "35.3.0"
 ios-firebase = "13.3.0"
 wasm-firebase = "13.5.1"
+
+# Test
+coroutinesTest = "1.11.0"
+junit = "4.13.2"
+mockk = "1.14.13"
+robolectric = "4.18.1"
+androidxTestCore = "1.7.0"
 
 [libraries]
 
@@ -89,6 +97,16 @@ firebase-analytics = { module = "com.google.firebase:firebase-analytics" }
 firebase-crashlytics-ndk = { module = "com.google.firebase:firebase-crashlytics-ndk" }
 firebase-perf = { module = "com.google.firebase:firebase-perf" }
 
+# Test
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutinesTest" }
+ktor-client-mock = { module = "io.ktor:ktor-client-mock", version.ref = "ktor" }
+compose-ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "compose" }
+junit = { module = "junit:junit", version.ref = "junit" }
+mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+androidx-test-core = { module = "androidx.test:core", version.ref = "androidxTestCore" }
+
 [plugins]
 
 # Common
@@ -96,6 +114,7 @@ android-multiplatform = { id = "com.android.kotlin.multiplatform.library", versi
 dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
 
 # :omnia-ui
 compose-kotlin = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

@@ -1,6 +1,8 @@
 package org.esncy.omnia.library.core.network
 
 import io.ktor.client.HttpClient
+import io.ktor.client.HttpClientConfig
+import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
@@ -27,10 +29,15 @@ value class PublicHttpClient(val client: HttpClient) {
 /**
  * Creates a new [PublicHttpClient] backed by [httpEngine] and [omniaJson].
  */
-fun createPublicHttpClient(json: Json = omniaJson): PublicHttpClient = PublicHttpClient(
-    HttpClient(httpEngine) {
+fun createPublicHttpClient(
+    json: Json = omniaJson,
+    engine: HttpClientEngine? = null,
+): PublicHttpClient {
+    val block: HttpClientConfig<*>.() -> Unit = {
         install(ContentNegotiation) {
             json(json)
         }
     }
-)
+    val client = if (engine != null) HttpClient(engine, block) else HttpClient(httpEngine, block)
+    return PublicHttpClient(client)
+}

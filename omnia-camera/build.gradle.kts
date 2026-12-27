@@ -31,6 +31,10 @@ kotlin {
         compilerOptions {
             jvmTarget.set(JvmTarget.valueOf("JVM_" + libs.versions.java.get()))
         }
+
+        withHostTest {
+            isIncludeAndroidResources = true
+        }
     }
 
     iosArm64()
@@ -61,6 +65,17 @@ kotlin {
             implementation(libs.barcode.scanning)
         }
         iosMain.dependencies {
+        }
+        commonTest.dependencies {
+            implementation(libs.kotlin.test)
+            implementation(libs.kotlinx.coroutines.test)
+        }
+        getByName("androidHostTest").dependencies {
+            implementation(libs.junit)
+            implementation(libs.mockk)
+            implementation(libs.robolectric)
+            implementation(libs.androidx.test.core)
+            implementation(libs.compose.ui.test)
         }
     }
 

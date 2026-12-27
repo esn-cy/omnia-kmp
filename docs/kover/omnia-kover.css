@@ -1,0 +1,493 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Lato:wght@400;700;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,500,0,0&icon_names=api,code,menu_book");
+@import "./dokka-defaults.css";
+
+/* Omnia Dokka overrides (1:1 with docs/dokka/omnia-dokka.css) */
+:root {
+  --font-family-default: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --dokka-logo-image-url: url("../img/logo-icon.svg");
+  --dokka-logo-height: 32px;
+  --dokka-logo-width: 32px;
+
+  --color-key-blue: #00658F;
+  --color-key-blue-hover: #169BD7;
+  --color-link: #00658F;
+  --color-link-hover: #169BD7;
+
+  --surface: #FFFFFF;
+  --border: var(--color-b08);
+
+  --table-head-bg: #F4F5F7;
+  --table-head-text: var(--color-text);
+  --cov-full-bg: #D9F5E3;
+  --cov-part-bg: #FFF3C4;
+  --cov-miss-bg: #FFDCD9;
+  --cov-green: #0B7A3B;
+  --cov-red: #C62828;
+}
+
+:root.theme-dark,
+html.theme-dark {
+  --color-key-blue: #85CFFF;
+  --color-key-blue-hover: #BDE2FD;
+  --color-link: #85CFFF;
+  --color-link-hover: #BDE2FD;
+  --color-background: var(--color-background-page-dt);
+  --text-color: var(--color-text-dt);
+
+  --surface: #2C2D31;
+  --border: var(--color-w16);
+  --table-head-bg: var(--color-background-nav-dt);
+  --table-head-text: var(--color-text-dt);
+  --cov-full-bg: rgba(46, 160, 67, 0.24);
+  --cov-part-bg: rgba(210, 153, 34, 0.26);
+  --cov-miss-bg: rgba(248, 81, 73, 0.25);
+  --cov-green: #56D364;
+  --cov-red: #FF7B72;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 1:1 Dokka Header */
+.navigation {
+  align-items: center;
+  background-color: var(--color-background-nav);
+  box-sizing: border-box;
+  color: var(--color-text-dt);
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  padding: 12px var(--size-m1);
+  position: sticky;
+  top: 0;
+  z-index: 4;
+}
+
+:root.theme-dark .navigation {
+  background-color: var(--color-background-nav-dt);
+}
+
+.library-name--link,
+.library-name--link:visited {
+  align-items: center;
+  border-radius: var(--size-s1);
+  color: var(--color-text-dt);
+  display: flex;
+  font: var(--font-h4);
+  margin-right: var(--size-s2);
+  position: relative;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.library-name--link:hover {
+  color: var(--color-text-dt);
+  text-decoration: none;
+}
+
+.library-name--link:focus-visible {
+  outline: var(--focus-outline);
+}
+
+.library-name--link::before {
+  background: var(--dokka-logo-image-url) center no-repeat;
+  background-size: contain;
+  content: "";
+  height: var(--dokka-logo-height);
+  margin-right: var(--size-s2);
+  max-height: 36px;
+  max-width: 120px;
+  width: var(--dokka-logo-width);
+}
+
+.library-version {
+  color: var(--color-w50);
+  font: var(--font-text-s);
+  margin-left: var(--size-s1);
+  white-space: nowrap;
+}
+
+.navigation-controls {
+  align-items: center;
+  display: flex;
+  gap: var(--size-s1);
+  margin-left: auto;
+}
+
+.navigation-controls--btn {
+  align-items: center;
+  background-color: transparent;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: 24px 24px;
+  border: none;
+  border-radius: var(--size-s1);
+  cursor: pointer;
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 0;
+  height: 40px;
+  justify-content: center;
+  line-height: 0;
+  padding: 0;
+  width: 40px;
+  z-index: 0;
+  transition: var(--hover-transition);
+}
+
+.navigation-controls--btn:hover {
+  background-color: var(--color-w16);
+}
+
+.navigation-controls--btn:active {
+  background-color: var(--color-w21);
+}
+
+.navigation-controls--btn:focus-visible {
+  outline: var(--focus-outline);
+}
+
+.navigation-controls--btn_theme {
+  background-image: url(../img/theme-toggle.svg);
+}
+
+/* Exact .omnia-topnav__link from docs/dokka/omnia-dokka.css */
+.omnia-topnav__link,
+.omnia-topnav__link:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.omnia-topnav__link:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.omnia-topnav__icon {
+  font-size: 18px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+@media (max-width: 899px) {
+  .navigation {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 0;
+  }
+
+  .library-name--link {
+    border-radius: 0;
+    height: 52px;
+    margin-left: 12px;
+    outline-offset: -4px;
+  }
+
+  .navigation-controls {
+    background-color: var(--color-text);
+    flex-grow: 1;
+    gap: 0;
+    justify-content: flex-end;
+    padding-right: 4px;
+  }
+
+  .navigation-controls--btn {
+    border-radius: 0;
+    height: 52px;
+    outline-offset: -4px;
+    width: 52px;
+  }
+}
+
+/* Main Content Area (matches Dokka --content-max-width) */
+div.content {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: var(--size-m1) var(--size-m3) var(--size-m3);
+  flex: 1;
+}
+
+@media (max-width: 899px) {
+  div.content {
+    padding: var(--size-s3);
+  }
+}
+
+.breadCrumbs {
+  font: var(--font-text-s);
+  color: var(--color-text-light);
+  margin-bottom: var(--size-s2);
+}
+
+:root.theme-dark .breadCrumbs {
+  color: var(--color-text-light-dt);
+}
+
+span.separator {
+  color: var(--text-outline);
+  padding: 0 6px;
+}
+
+h1 {
+  margin: var(--size-s2) 0 var(--size-m1);
+  color: var(--text-color);
+  font: 700 32px/38px var(--font-family-default);
+}
+
+h2 {
+  margin: var(--size-m1) 0 var(--size-s3);
+  color: var(--text-color);
+  font: 700 20px/26px var(--font-family-default);
+}
+
+div.content a,
+div.content a:visited {
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+div.content a:hover {
+  color: var(--color-link-hover);
+  text-decoration: underline;
+}
+
+/* Coverage Tables */
+table.coverageStats {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--size-s1);
+  overflow: hidden;
+  margin-bottom: var(--size-s3);
+}
+
+table.overallStats {
+  width: 100%;
+}
+
+table.coverageStats th {
+  background-color: var(--table-head-bg);
+  color: var(--table-head-text);
+  font: 600 13px/18px var(--font-family-default);
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+table.coverageStats th.coverageStat {
+  width: 14%;
+}
+
+table.coverageStats th a,
+table.coverageStats th a:visited {
+  color: var(--color-link);
+}
+
+table.coverageStats th a:hover {
+  color: var(--color-link-hover);
+  text-decoration: underline;
+}
+
+table.coverageStats th.sortedDesc a {
+  background: url(../img/arrowDown.gif) no-repeat 100% 50%;
+  padding-right: 18px;
+}
+
+table.coverageStats th.sortedAsc a {
+  background: url(../img/arrowUp.gif) no-repeat 100% 50%;
+  padding-right: 18px;
+}
+
+table.coverageStats td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+table.coverageStats tr:last-child td {
+  border-bottom: none;
+}
+
+table.coverageStats tr:hover td {
+  background-color: var(--color-background-hover);
+}
+
+table.coverageStats td.name {
+  font-family: var(--font-family-mono);
+  font-size: 13px;
+}
+
+.percent {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.absValue {
+  font-family: var(--font-family-mono);
+  font-size: 12px;
+  color: var(--color-text-light);
+  margin-left: 4px;
+}
+
+:root.theme-dark .absValue {
+  color: var(--color-text-light-dt);
+}
+
+.percent .green,
+.absValue .green {
+  color: var(--cov-green);
+}
+
+.percent .red,
+.absValue .red {
+  color: var(--cov-red);
+}
+
+.percent .totalDiff {
+  color: var(--color-text-light);
+}
+
+:root.theme-dark .percent .totalDiff {
+  color: var(--color-text-light-dt);
+}
+
+/* Source Code View */
+pre {
+  background-color: var(--color-background-code-block);
+  border: 1px solid var(--border);
+  border-radius: var(--size-s2);
+  overflow-x: auto;
+  padding: 12px 0;
+  margin-top: var(--size-s3);
+}
+
+code.sourceCode {
+  display: block;
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-color);
+  font: var(--font-code);
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre;
+}
+
+code.sourceCode b {
+  font-weight: 400;
+}
+
+code.sourceCode span.number {
+  color: var(--color-text-light);
+}
+
+:root.theme-dark code.sourceCode span.number {
+  color: var(--color-text-light-dt);
+}
+
+code.sourceCode .fc {
+  background-color: var(--cov-full-bg);
+}
+
+code.sourceCode .pc {
+  background-color: var(--cov-part-bg);
+}
+
+code.sourceCode .nc {
+  background-color: var(--cov-miss-bg);
+}
+
+/* Dark mode highlight.js overrides */
+:root.theme-dark .hljs {
+  background: transparent;
+  color: var(--color-text-dt);
+}
+
+:root.theme-dark .hljs-keyword,
+:root.theme-dark .hljs-selector-tag,
+:root.theme-dark .hljs-literal {
+  color: var(--color-cd-keyword-alternative);
+}
+
+:root.theme-dark .hljs-built_in {
+  color: var(--color-cd-builtin-alternative);
+}
+
+:root.theme-dark .hljs-string,
+:root.theme-dark .hljs-doctag {
+  color: #6AAB73;
+}
+
+:root.theme-dark .hljs-comment,
+:root.theme-dark .hljs-quote {
+  color: var(--color-cd-punctuation);
+}
+
+:root.theme-dark .hljs-title,
+:root.theme-dark .hljs-section,
+:root.theme-dark .hljs-type {
+  color: var(--color-cd-function-alternative);
+}
+
+:root.theme-dark .hljs-number,
+:root.theme-dark .hljs-attr,
+:root.theme-dark .hljs-meta {
+  color: var(--color-cd-number-alternative);
+}
+
+/* 1:1 Dokka Footer */
+div.footer {
+  background-color: var(--color-background-footer);
+  color: var(--color-text-light);
+  font: var(--font-text-s);
+  letter-spacing: 0.15px;
+  margin-top: auto;
+  padding: 0;
+  width: 100%;
+}
+
+:root.theme-dark div.footer {
+  background-color: var(--color-background-footer-dt);
+  color: var(--color-text-light-dt);
+}
+
+.footer--container {
+  align-items: center;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  margin: 0 auto;
+  max-width: var(--content-max-width);
+  min-height: 64px;
+  padding: 0 var(--size-m3);
+  gap: var(--size-s3);
+}
+
+@media (max-width: 899px) {
+  .footer--container {
+    padding: 0 var(--size-s3);
+  }
+}

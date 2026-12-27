@@ -233,7 +233,7 @@ private fun ToggleSegment(
 
 @OmniaPreview
 @Composable
-private fun TextTogglePreview() {
+internal fun TextTogglePreview() {
     var booleanSelected by remember { mutableStateOf<Boolean?>(true) }
     var textSelected by remember { mutableStateOf<String?>(null) }
 
