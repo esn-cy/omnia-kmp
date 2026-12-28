@@ -13,13 +13,58 @@ permissions:
   id-token: write
 
 concurrency:
-  group: docs-deploy
+  group: pages
   cancel-in-progress: true
 
 jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      runner: ${{ steps.detect.outputs.runner }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Detect runner
+        id: detect
+        uses: esn-cy/omnia-docs/detect-runner@v1
+
+  build-dokka:
+    needs: [ detect ]
+    runs-on: ${{ needs.detect.outputs.runner }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Build Dokka API reference
+        uses: esn-cy/omnia-docs/dokka@v1
+
+  build-kover:
+    needs: [ detect ]
+    runs-on: ${{ needs.detect.outputs.runner }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Build Kover coverage report
+        uses: esn-cy/omnia-docs/kover@v1
+
   deploy:
-    uses: esn-cy/omnia-docs/.github/workflows/docs-deploy.yml@master
-    with:
-      api_engine: dokka
-      coverage_engine: kover
-      runner: macos-latest
+    needs: [ build-dokka, build-kover ]
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.docs.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Build and deploy documentation
+        id: docs
+        uses: esn-cy/omnia-docs@v1
+        with:
+          api_engine: dokka
+          coverage_engine: kover
+          deploy: true

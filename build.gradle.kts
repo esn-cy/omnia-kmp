@@ -56,129 +56,6 @@ kover {
     }
 }
 
-tasks.matching { it.name == "koverHtmlReport" }.configureEach {
-    val coverageDir = layout.projectDirectory.dir("docs/site/coverage")
-    val dokkaDefaultsCss = layout.projectDirectory.file("docs/kover/dokka-defaults.css")
-    val customCssFile = layout.projectDirectory.file("docs/kover/omnia-kover.css")
-    val themeToggleIcon = layout.projectDirectory.file("docs/kover/theme-toggle.svg")
-    val logoFile = layout.projectDirectory.file("docs/dokka/logo-icon.svg")
-
-    inputs.files(dokkaDefaultsCss, customCssFile, themeToggleIcon, logoFile)
-
-    doLast {
-        val rootDir = coverageDir.asFile
-        if (!rootDir.exists()) return@doLast
-
-        val cssDir = File(rootDir, "css")
-        if (cssDir.exists()) {
-            if (dokkaDefaultsCss.asFile.exists()) {
-                dokkaDefaultsCss.asFile.copyTo(File(cssDir, "dokka-defaults.css"), overwrite = true)
-            }
-            if (customCssFile.asFile.exists()) {
-                customCssFile.asFile.copyTo(File(cssDir, "coverage.css"), overwrite = true)
-            }
-        }
-
-        val imgDir = File(rootDir, "img").apply { mkdirs() }
-        if (logoFile.asFile.exists()) {
-            logoFile.asFile.copyTo(File(imgDir, "logo-icon.svg"), overwrite = true)
-        }
-        if (themeToggleIcon.asFile.exists()) {
-            themeToggleIcon.asFile.copyTo(File(imgDir, "theme-toggle.svg"), overwrite = true)
-        }
-
-        // Sync dark mode with Dokka's "dokka-dark-mode" localStorage key
-        val themeInitScript = """
-            <script>
-              (function() {
-                var storage = localStorage.getItem("dokka-dark-mode");
-                if (storage == null) {
-                  var osDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-                  if (osDarkMode === true) {
-                    document.documentElement.classList.add("theme-dark");
-                  }
-                } else {
-                  if (JSON.parse(storage) === true) {
-                    document.documentElement.classList.add("theme-dark");
-                  }
-                }
-              })();
-            </script>
-        """.trimIndent()
-
-        val themeToggleScript = """
-            <script>
-              (function() {
-                var btn = document.getElementById('theme-toggle-button');
-                if (!btn) return;
-                btn.addEventListener('click', function() {
-                  var isDark = document.documentElement.classList.toggle('theme-dark');
-                  localStorage.setItem('dokka-dark-mode', JSON.stringify(isDark));
-                });
-              })();
-            </script>
-        """.trimIndent()
-
-        rootDir.walkTopDown().filter { it.isFile && it.extension == "html" }.forEach { htmlFile ->
-            val relPath = htmlFile.relativeTo(rootDir).path.replace(File.separatorChar, '/')
-            val depth = relPath.count { it == '/' }
-            val pathToRoot = "../".repeat(depth)
-
-            val faviconAndTheme = """
-                <link href="${pathToRoot}img/logo-icon.svg" rel="icon" type="image/svg+xml">
-                $themeInitScript
-            """.trimIndent()
-
-            val headerHtml = """
-                <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
-                  <a class="library-name--link" href="${pathToRoot}index.html" tabindex="1">
-                    Omnia KMP Library
-                  </a>
-                  <div class="library-version" id="library-version">
-                    Coverage
-                  </div>
-                  <div class="navigation-controls">
-                    <a class="omnia-topnav__link" id="homepage-link" href="https://docs.esncy.org/omnia-kmp/">
-                      <span class="material-symbols-outlined omnia-topnav__icon" aria-hidden="true">menu_book</span>
-                      <span>Docs</span>
-                    </a>
-                    <a class="omnia-topnav__link" href="https://docs.esncy.org/omnia-kmp/api/">
-                      <span class="material-symbols-outlined omnia-topnav__icon" aria-hidden="true">api</span>
-                      <span>API</span>
-                    </a>
-                    <a class="omnia-topnav__link" href="https://github.com/esn-cy/omnia-kmp" target="_blank" rel="noopener noreferrer">
-                      <span class="material-symbols-outlined omnia-topnav__icon" aria-hidden="true">code</span>
-                      <span>GitHub</span>
-                    </a>
-                    <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">
-                      Switch theme
-                    </button>
-                  </div>
-                </header>
-            """.trimIndent()
-
-            var content = htmlFile.readText()
-            if (!content.contains("id=\"navigation-wrapper\"")) {
-                content = content.replace("</head>", "$faviconAndTheme\n</head>")
-                content = content.replace("<body>", "<body>\n$headerHtml")
-                content = content.replace(
-                    "<div class=\"footer\">",
-                    "</div>\n<div class=\"footer\"><div class=\"footer--container\"><span>© 2026 ESN Cyprus</span><span>"
-                )
-                content = content.replace(
-                    "</div>\n</body>",
-                    "</span></div></div>\n$themeToggleScript\n</body>"
-                )
-                content = content.replace(
-                    "</div>\n\n<div class=\"footer\">",
-                    "</div>\n<div class=\"footer\">"
-                )
-                htmlFile.writeText(content)
-            }
-        }
-    }
-}
-
 dokka {
     moduleName.set("Omnia KMP Library")
     dokkaPublications.html {
@@ -188,9 +65,6 @@ dokka {
         footerMessage.set("© 2026 ESN Cyprus")
         homepageLink.set("https://docs.esncy.org/omnia-kmp/")
         separateInheritedMembers.set(true)
-        customAssets.from(layout.projectDirectory.file("docs/dokka/logo-icon.svg"))
-        customStyleSheets.from(layout.projectDirectory.file("docs/dokka/omnia-dokka.css"))
-        templatesDir.set(layout.projectDirectory.dir("docs/dokka/templates").asFile)
     }
 }
 
@@ -281,9 +155,6 @@ subprojects {
                 footerMessage.set("© 2026 ESN Cyprus")
                 homepageLink.set("https://docs.esncy.org/omnia-kmp/")
                 separateInheritedMembers.set(true)
-                customAssets.from(rootProject.layout.projectDirectory.file("docs/dokka/logo-icon.svg"))
-                customStyleSheets.from(rootProject.layout.projectDirectory.file("docs/dokka/omnia-dokka.css"))
-                templatesDir.set(rootProject.layout.projectDirectory.dir("docs/dokka/templates").asFile)
             }
         }
     }
